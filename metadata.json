@@ -1,0 +1,6 @@
+{
+  "name": "GGD AI Agent",
+  "description": "Goodgift Digital native Android UI accessibility, inspection, and safe in-app automation workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

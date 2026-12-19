@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ggd_background">#FF111111</color>
+    <color name="ggd_surface">#FF1C1C1C</color>
+    <color name="ggd_primary">#FFE67E22</color>
+    <color name="ggd_accent">#FFF39C12</color>
+</resources>
