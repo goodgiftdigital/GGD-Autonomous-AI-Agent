@@ -25,14 +25,27 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # Install only current SDK packages. The legacy "tools" package was
+      # removed from Google's SDK repository and causes setup-android to fail.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 12266719
+          accept-android-sdk-licenses: true
+          packages: platform-tools platforms;android-37 build-tools;37.0.0
 
       - name: Set up Gradle caching
         uses: gradle/actions/setup-gradle@v4
 
       - name: Ensure Gradle wrapper is executable
-        run: chmod +x ./gradlew || true
+        run: chmod +x ./gradlew
+
+      - name: Verify Android SDK installation
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --list_installed
+          test -d "$ANDROID_HOME/platforms/android-37"
+          test -d "$ANDROID_HOME/build-tools/37.0.0"
 
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
